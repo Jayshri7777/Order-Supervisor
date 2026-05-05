@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-surface: #0a0a0f;
+  --color-panel: #111118;
+  --color-border: #1e1e2e;
+  --color-accent: #6366f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: #0a0a0f;
+  color: #e2e8f0;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #1e1e2e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-active { background-color: #22c55e; box-shadow: 0 0 8px #22c55e80; }
+.status-sleeping { background-color: #6366f1; box-shadow: 0 0 8px #6366f180; }
+.status-interrupted { background-color: #f59e0b; box-shadow: 0 0 8px #f59e0b80; }
+.status-completed { background-color: #94a3b8; }
+.status-terminated { background-color: #ef4444; }
+.status-error { background-color: #ef4444; box-shadow: 0 0 8px #ef444480; }
+.status-starting { background-color: #f59e0b; animation: pulse 1.5s infinite; }
+
+.activity-event { border-left: 2px solid #6366f1; }
+.activity-agent_action { border-left: 2px solid #22c55e; }
+.activity-agent_reasoning { border-left: 2px solid #a78bfa; }
+.activity-wake_decision { border-left: 2px solid #f59e0b; }
+.activity-sleep_decision { border-left: 2px solid #3b82f6; }
+.activity-instruction { border-left: 2px solid #ec4899; }
+.activity-final_output { border-left: 2px solid #fbbf24; }
